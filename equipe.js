@@ -1,5 +1,5 @@
 /* ============ Duo d'Essence – fonctions équipe (version Firebase) ============ */
-const ADMIN_MAIL = "boutyemiliepro@gmail.com";
+const ADMIN_MAILS = ["boutyemiliepro@gmail.com", "boutyemilie1803@gmail.com"];
 const EQ = { fs:null, u:null, admin:false, mref:null, cmds:[], unsubCmd:null, membres:[], unsubMem:null, lastStats:"" };
 
 /* ---------- utilitaires ---------- */
@@ -10,7 +10,7 @@ const lienCatalogue = () => location.origin + location.pathname + "?boutique=" +
 
 /* ---------- démarrage après connexion ---------- */
 function equipeInit(fs, u, mref, mdata){
-  EQ.fs=fs; EQ.u=u; EQ.mref=mref; EQ.admin = String(u.email||"").toLowerCase()===ADMIN_MAIL;
+  EQ.fs=fs; EQ.u=u; EQ.mref=mref; EQ.admin = ADMIN_MAILS.includes(String(u.email||"").toLowerCase());
   ajouterInterface();
   // commandes reçues depuis le lien catalogue
   EQ.unsubCmd = fs.collection("commandes").where("pour","==",u.uid).onSnapshot(s=>{ EQ.cmds=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.created||"").localeCompare(a.created||"")); renderCmdRecues(); }, ()=>{});

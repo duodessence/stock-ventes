@@ -18,6 +18,7 @@
 <script src="produits.js"></script>
 <script src="marches.js"></script>
 <script src="plus.js"></script>
+<script src="mallettes.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -1221,6 +1222,7 @@ const PB=parfumsBase();
 try{ MES_PRODUITS(); }catch(e){ console.error(e); }
 try{ MARCHES(); }catch(e){ console.error(e); }
 try{ PLUS(); }catch(e){ console.error(e); }
+try{ MALLETTES(); }catch(e){ console.error(e); }
 const genre = b => /W$/.test(b)?"W":/M$/.test(b)?"M":/U$/.test(b)?"U":(()=>{const p=PB[b]&&PB[b][0]; return p&&/femme/i.test(p.nom)?"W":p&&/homme/i.test(p.nom)?"M":"U";})();
 function carteCons(b){ const ps=PB[b].slice().sort((a,c)=>(c.ref===b)-(a.ref===b)||c.achat-a.achat); const p0=ps[0];
   return `<div class="cons"><div class="pc">${thumb(p0)}<div><b>${esc(b)} · ${esc(p0.nom)}</b>${repTxt(p0)}</div></div><div class="sz">${ps.map(p=>`<button data-addv="${esc(p.ref)}">${esc(p.fmt||p.ref)} · ${eur(p.prix)}${STOCK[p.ref]>0?" · ✓ "+STOCK[p.ref]+" en stock":""}</button>`).join("")}</div></div>`; }
